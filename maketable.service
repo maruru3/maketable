@@ -1,0 +1,15 @@
+[Unit]
+Description=Maketable - MD Table to Image App
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/maketable
+ExecStart=/usr/bin/python3 server.py
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
